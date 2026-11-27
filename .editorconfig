@@ -94,3 +94,7 @@ dotnet_diagnostic.CS1591.severity = none
 [src/{Kyra.Api,Kyra.Infrastructure,Kyra.Web}/**.cs]
 dotnet_diagnostic.SA1600.severity = none
 dotnet_diagnostic.SA0001.severity = none
+
+# Migrações geradas pelo EF Core: código gerado, fora das regras de estilo
+[src/Kyra.Infrastructure/Persistencia/Migrations/**.cs]
+generated_code = true

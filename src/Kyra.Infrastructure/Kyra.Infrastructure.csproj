@@ -1,6 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- EF Core + PostgreSQL entram na etapa 2, junto com o primeiro cadastro. -->
   <ItemGroup>
     <ProjectReference Include="..\Kyra.Application\Kyra.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NetTopologySuite" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
   </ItemGroup>
 </Project>

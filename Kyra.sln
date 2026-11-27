@@ -23,6 +23,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kyra.Architecture.Tests", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kyra.Domain.Tests", "tests\Kyra.Domain.Tests\Kyra.Domain.Tests.csproj", "{9642D960-587E-4F4F-9FD4-4F53912A8517}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kyra.Infrastructure.IntegrationTests", "tests\Kyra.Infrastructure.IntegrationTests\Kyra.Infrastructure.IntegrationTests.csproj", "{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kyra.Api.IntegrationTests", "tests\Kyra.Api.IntegrationTests\Kyra.Api.IntegrationTests.csproj", "{31DA2304-CA07-49B1-B05B-66A738FD1E61}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -64,6 +68,14 @@ Global
 		{9642D960-587E-4F4F-9FD4-4F53912A8517}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9642D960-587E-4F4F-9FD4-4F53912A8517}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9642D960-587E-4F4F-9FD4-4F53912A8517}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{31DA2304-CA07-49B1-B05B-66A738FD1E61}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31DA2304-CA07-49B1-B05B-66A738FD1E61}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31DA2304-CA07-49B1-B05B-66A738FD1E61}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31DA2304-CA07-49B1-B05B-66A738FD1E61}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9DA97D3D-ADCA-4B45-B034-C4C91A4799A9} = {1971F20C-8819-4195-8202-2B57EF5D83AD}
@@ -74,5 +86,7 @@ Global
 		{4F25E496-A092-455B-9671-7A8D044A5F9B} = {113AFBAB-F23D-4AB9-8A4B-2A84FE2A76BA}
 		{17427C84-F446-4E9F-93AF-164B5CD98056} = {113AFBAB-F23D-4AB9-8A4B-2A84FE2A76BA}
 		{9642D960-587E-4F4F-9FD4-4F53912A8517} = {113AFBAB-F23D-4AB9-8A4B-2A84FE2A76BA}
+		{EE1FAC60-E0EB-4AB0-8327-8E0C98E31B5B} = {113AFBAB-F23D-4AB9-8A4B-2A84FE2A76BA}
+		{31DA2304-CA07-49B1-B05B-66A738FD1E61} = {113AFBAB-F23D-4AB9-8A4B-2A84FE2A76BA}
 	EndGlobalSection
 EndGlobal

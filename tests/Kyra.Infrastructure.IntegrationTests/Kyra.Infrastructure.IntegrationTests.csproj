@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Requer PostgreSQL com PostGIS: variável KYRA_TESTES_POSTGRES (ver README). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kyra.Infrastructure\Kyra.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
