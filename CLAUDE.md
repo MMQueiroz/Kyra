@@ -1,18 +1,32 @@
 # Kyra
 
-Repositório de trabalho. Os documentos de referência ficam em `docs/`.
-Leia o documento correspondente antes de trabalhar em cada tema.
+Simulador de orçamento para serviços de entrega e reuso de marmitas (embalagens retornáveis).
+Calcula, com dados reais de localização e consumo, o **custo real por marmita** do ciclo
+base → marmitaria → cliente final → base e, a partir dele, o **preço a cobrar de cada marmitaria**.
 
-## Documentos
+Nesta fase o software é um **simulador**, não um sistema de operação diária.
 
-| Arquivo | Conteúdo |
-|---|---|
-| `docs/padroes/CLAUDE-CLEAN.md` | Padrões de desenvolvimento C#/.NET: Clean Architecture + Vertical Slices, CQRS/MediatR, um tipo por arquivo, testes, regras de engenharia |
-| `docs/steelflow/CLAUDE.md` | Guia do projeto SteelFlow (estruturas de aço, NBR 8800 / AISC 360): regras invioláveis, estrutura da solution, comandos |
-| `docs/steelflow/architecture.md` | Arquitetura completa do SteelFlow: camadas, `Decision`, grafo de dependências, `IDesignCode`, adaptadores, roadmap |
-| `docs/marmitas/especificacao-software-orcamento-marmitas-retornaveis.md` | Especificação do simulador de orçamento do serviço de marmitas retornáveis: modelo de dados, roteirização, motor de cálculo, MVP |
+## Documentos carregados em toda sessão
 
-## Regras gerais
+- Especificação do produto (modelo de dados, roteirização, motor de cálculo, regras de negócio, MVP):
+  @docs/marmitas/especificacao-software-orcamento-marmitas-retornaveis.md
+- Padrões de desenvolvimento obrigatórios (C#/.NET, Clean Architecture, CQRS, testes, Git):
+  @docs/padroes/CLAUDE-CLEAN.md
 
-- Antes de mudanças estruturais, leia o documento de arquitetura do projeto em questão.
-- Terminologia: usar "estruturas mistas" (aço-concreto), não "estruturas compostas".
+## Como aplicar os padrões neste projeto
+
+- A **especificação** define o escopo e as regras de negócio do Kyra. Os **padrões** definem
+  como o código é escrito.
+- A stack ainda não está fechada: a especificação sugere PostgreSQL + PostGIS ou SQL Server, e
+  Blazor ou React como frontend. Os padrões citam SQL Server e WinForms. **Não escolha sozinho:
+  pergunte antes** e registre a decisão em `docs/adr/NNNN-titulo.md`.
+- Valores monetários (custos, preços, tarifas) usam `decimal`. Distâncias, tempos e
+  coordenadas usam `double`, com unidade explícita (`km`, `min`, `h`).
+- A seção 9 dos padrões trata de engenharia estrutural. Ela não se aplica ao Kyra, exceto a
+  regra de unidades explícitas e a de `double` vs `decimal`.
+- Dados de clientes finais são pessoais (LGPD, RN07): nunca logar e permitir anonimização.
+
+## Outros documentos (não pertencem ao Kyra)
+
+`docs/steelflow/` contém o guia e a arquitetura do SteelFlow, outro projeto (estruturas de aço).
+Não aplique as regras dele aqui.
