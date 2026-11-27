@@ -28,5 +28,5 @@ Nesta fase o software é um **simulador**, não um sistema de operação diária
 
 ## Outros documentos (não pertencem ao Kyra)
 
-`docs/steelflow/` contém o guia e a arquitetura do SteelFlow, outro projeto (estruturas de aço).
+`docs/steelflow/architecture.md` é a arquitetura do SteelFlow, outro projeto (estruturas de aço).
 Não aplique as regras dele aqui.
