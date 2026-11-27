@@ -18,6 +18,9 @@
 - **Testes:** xUnit + FluentAssertions + NSubstitute
 - **Domínio:** engenharia estrutural — precisão numérica e unidades importam (ver seção 9)
 
+> **Kyra:** a interface é **web (Blazor)**, não WinForms, e o banco é **PostgreSQL**, não SQL Server,
+> hospedado no Render. Detalhes em `docs/adr/0001-stack-do-kyra.md`.
+
 ---
 
 ## 2. Fluxo de trabalho obrigatório
