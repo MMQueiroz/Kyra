@@ -20,12 +20,12 @@ public sealed class DadosMarmitariaInputValidator : AbstractValidator<DadosMarmi
     /// </summary>
     public DadosMarmitariaInputValidator()
     {
-        RuleFor(dados => dados.NomeFantasia).NotEmpty().MaximumLength(TamanhoMaximoNome);
-        RuleFor(dados => dados.RazaoSocial).MaximumLength(TamanhoMaximoRazaoSocial);
-        RuleFor(dados => dados.Endereco).NotEmpty().MaximumLength(TamanhoMaximoEndereco);
+        RuleFor(dados => dados.NomeFantasia).NotEmpty().WithName("Nome fantasia").MaximumLength(TamanhoMaximoNome);
+        RuleFor(dados => dados.RazaoSocial).MaximumLength(TamanhoMaximoRazaoSocial).WithName("Razão social");
+        RuleFor(dados => dados.Endereco).NotEmpty().WithName("Endereço").MaximumLength(TamanhoMaximoEndereco);
         RuleFor(dados => dados.TipoVenda).IsInEnum();
-        RuleFor(dados => dados.PrecoMedioMarmitaReais).GreaterThanOrEqualTo(0);
-        RuleFor(dados => dados.CustoEmbalagemAtualReais).GreaterThanOrEqualTo(0);
+        RuleFor(dados => dados.PrecoMedioMarmitaReais).GreaterThanOrEqualTo(0).WithName("Preço médio da marmita");
+        RuleFor(dados => dados.CustoEmbalagemAtualReais).GreaterThanOrEqualTo(0).WithName("Custo da embalagem atual");
         RuleFor(dados => dados.DiasEntregaPotes)
             .NotEmpty().WithMessage("Informe ao menos um dia de entrega de potes.")
             .Must(dias => dias.Distinct().Count() == dias.Count).WithMessage("Os dias de entrega não podem se repetir.");

@@ -81,7 +81,15 @@ public static class MapeadorDeMarmitaria
     {
         ArgumentNullException.ThrowIfNull(marmitaria);
 
-        return new MarmitariaResumoDto(
-            marmitaria.Id, marmitaria.NomeFantasia, marmitaria.Cnpj.Formatado, marmitaria.Ativa);
+        return new MarmitariaResumoDto
+        {
+            Id = marmitaria.Id,
+            NomeFantasia = marmitaria.NomeFantasia,
+            Cnpj = marmitaria.Cnpj.Formatado,
+            Endereco = marmitaria.Endereco,
+            Latitude = marmitaria.Localizacao?.Latitude,
+            Longitude = marmitaria.Localizacao?.Longitude,
+            Ativa = marmitaria.Ativa,
+        };
     }
 }

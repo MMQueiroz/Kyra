@@ -18,7 +18,13 @@ public class ListarMarmitariasQueryHandlerTests
 
         Result<IReadOnlyList<MarmitariaResumoDto>> resultado = await handler.Handle(new ListarMarmitariasQuery(), CancellationToken.None);
 
-        resultado.Value.Should().ContainSingle()
-            .Which.Should().Be(new MarmitariaResumoDto(marmitaria.Id, "Marmitas da Ana", MarmitariaDeTeste.CnpjValido, true));
+        resultado.Value.Should().ContainSingle().Which.Should().Be(new MarmitariaResumoDto
+        {
+            Id = marmitaria.Id,
+            NomeFantasia = "Marmitas da Ana",
+            Cnpj = MarmitariaDeTeste.CnpjValido,
+            Endereco = "Rua X, 100 - Porto Alegre - RS",
+            Ativa = true,
+        });
     }
 }
