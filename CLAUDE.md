@@ -1,5 +1,8 @@
 # CLAUDE.md — Padrões de Desenvolvimento
 
+> **Especificação do software (leitura obrigatória, carregada em toda sessão):**
+> @docs/marmitas/especificacao-software-orcamento-marmitas-retornaveis.md
+
 > Este arquivo define as regras obrigatórias para qualquer código gerado neste repositório.
 > Escreva como um desenvolvedor sênior: código simples, previsível, testável e consistente.
 > **Em caso de dúvida entre "rápido" e "correto", escolha o correto. Em caso de dúvida sobre a regra, pergunte antes de implementar.**
