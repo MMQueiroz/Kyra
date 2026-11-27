@@ -1,0 +1,163 @@
+@page "/marmitarias/nova"
+@page "/marmitarias/{Id:guid}"
+@inject MarmitariasApiClient Api
+@inject NavigationManager Navegacao
+@inject ISnackbar Avisos
+
+<PageTitle>@Titulo</PageTitle>
+
+<MudText Typo="Typo.h4" Class="mb-4">@Titulo</MudText>
+
+@if (_carregando)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else if (_naoEncontrada)
+{
+    <MudAlert Severity="Severity.Warning">@_mensagemDeErro</MudAlert>
+}
+else
+{
+    @if (_mensagemDeErro is not null)
+    {
+        <MudAlert Severity="Severity.Error" Class="mb-4">@_mensagemDeErro</MudAlert>
+    }
+
+    <MudGrid>
+        <MudItem xs="12" md="6">
+            <MudPaper Class="pa-4" Elevation="1">
+                <MudText Typo="Typo.h6" GutterBottom="true">Identificação</MudText>
+                <MudTextField @bind-Value="_formulario.Cnpj" Label="CNPJ" Disabled="EhEdicao"
+                              HelperText="@(EhEdicao ? "O CNPJ não pode ser alterado." : "Numérico ou alfanumérico, com ou sem máscara.")"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.Cnpj))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.Cnpj))" />
+                <MudTextField @bind-Value="_formulario.NomeFantasia" Label="Nome fantasia" Required="true"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.NomeFantasia))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.NomeFantasia))" />
+                <MudTextField @bind-Value="_formulario.RazaoSocial" Label="Razão social"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.RazaoSocial))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.RazaoSocial))" />
+                <MudTextField @bind-Value="_formulario.Endereco" Label="Endereço" Required="true"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.Endereco))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.Endereco))" />
+
+                <MudText Typo="Typo.h6" Class="mt-6" GutterBottom="true">Contato</MudText>
+                <MudTextField @bind-Value="_formulario.ContatoNome" Label="Nome"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.ContatoNome))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.ContatoNome))" />
+                <MudTextField @bind-Value="_formulario.ContatoTelefone" Label="Telefone"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.ContatoTelefone))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.ContatoTelefone))" />
+                <MudTextField @bind-Value="_formulario.ContatoEmail" Label="E-mail" InputType="InputType.Email"
+                              Error="_erros.PossuiErro(nameof(MarmitariaFormulario.ContatoEmail))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.ContatoEmail))" />
+
+                <MudText Typo="Typo.h6" Class="mt-6" GutterBottom="true">Venda e embalagem</MudText>
+                <MudSelect T="TipoVenda" @bind-Value="_formulario.TipoVenda" Label="Tipo de venda">
+                    @foreach (TipoVenda tipo in Enum.GetValues<TipoVenda>())
+                    {
+                        <MudSelectItem Value="tipo">@RotulosDeMarmitaria.DoTipoVenda(tipo)</MudSelectItem>
+                    }
+                </MudSelect>
+                <MudNumericField T="decimal" @bind-Value="_formulario.PrecoMedioMarmitaReais" Label="Preço médio da marmita (R$)" Min="0" Format="N2"
+                                 Error="_erros.PossuiErro(nameof(MarmitariaFormulario.PrecoMedioMarmitaReais))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.PrecoMedioMarmitaReais))" />
+                <MudNumericField T="decimal" @bind-Value="_formulario.CustoEmbalagemAtualReais" Label="Custo da embalagem descartável atual (R$/un.)" Min="0" Format="N4"
+                                 Error="_erros.PossuiErro(nameof(MarmitariaFormulario.CustoEmbalagemAtualReais))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.CustoEmbalagemAtualReais))" />
+
+                <MudText Typo="Typo.h6" Class="mt-6" GutterBottom="true">Recebimento de potes</MudText>
+                <MudText Typo="Typo.body2">Dias de entrega</MudText>
+                <MudChipSet T="DayOfWeek" @bind-SelectedValues="_formulario.DiasEntregaPotes" SelectionMode="SelectionMode.MultiSelection" CheckMark="true">
+                    @foreach (DayOfWeek dia in DiasDaSemana)
+                    {
+                        <MudChip Value="dia" Text="@RotulosDeMarmitaria.DoDiaDaSemana(dia)" />
+                    }
+                </MudChipSet>
+                @if (_erros.Mensagem(nameof(MarmitariaFormulario.DiasEntregaPotes)) is { } erroDias)
+                {
+                    <MudText Typo="Typo.caption" Color="Color.Error">@erroDias</MudText>
+                }
+                <MudStack Row="true">
+                    <MudTimePicker @bind-Time="_formulario.JanelaRecebimentoInicio" Label="Recebe a partir de" AmPm="false"
+                                   Error="_erros.PossuiErro(nameof(MarmitariaFormulario.JanelaRecebimentoInicio))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.JanelaRecebimentoInicio))" />
+                    <MudTimePicker @bind-Time="_formulario.JanelaRecebimentoFim" Label="Até" AmPm="false"
+                                   Error="_erros.PossuiErro(nameof(MarmitariaFormulario.JanelaRecebimentoFim))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.JanelaRecebimentoFim))" />
+                </MudStack>
+                <MudSwitch T="bool" @bind-Value="_formulario.Ativa" Label="Marmitaria ativa" Color="Color.Primary" Class="mt-4" />
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="6">
+            <MudPaper Class="pa-4" Elevation="1">
+                <MudText Typo="Typo.h6" GutterBottom="true">Localização</MudText>
+                <MudText Typo="Typo.body2" Class="mb-2">Clique no mapa para marcar a marmitaria, ou digite as coordenadas.</MudText>
+                <MudStack Row="true">
+                    <MudNumericField T="double?" @bind-Value="_formulario.Latitude" Label="Latitude" Format="N6"
+                                     Error="_erros.PossuiErro(nameof(MarmitariaFormulario.Latitude))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.Latitude))" />
+                    <MudNumericField T="double?" @bind-Value="_formulario.Longitude" Label="Longitude" Format="N6"
+                                     Error="_erros.PossuiErro(nameof(MarmitariaFormulario.Longitude))" ErrorText="@_erros.Mensagem(nameof(MarmitariaFormulario.Longitude))" />
+                </MudStack>
+                <MapaLeaflet Marcadores="_formulario.MarcadorDaLocalizacao()" AoClicar="DefinirLocalizacao" Enquadrar="false" Altura="480px" />
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <MudStack Row="true" Class="mt-4">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SalvarAsync" Disabled="_salvando"
+                   StartIcon="@Icons.Material.Filled.Save">Salvar</MudButton>
+        <MudButton Variant="Variant.Text" Href="marmitarias">Cancelar</MudButton>
+    </MudStack>
+}
+
+@code {
+    private static readonly DayOfWeek[] DiasDaSemana =
+        [DayOfWeek.Monday, DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday, DayOfWeek.Friday, DayOfWeek.Saturday, DayOfWeek.Sunday];
+
+    private MarmitariaFormulario _formulario = new();
+    private ErrosDeCampoDaApi _erros = ErrosDeCampoDaApi.Nenhum;
+    private string? _mensagemDeErro;
+    private bool _carregando;
+    private bool _naoEncontrada;
+    private bool _salvando;
+
+    /// <summary>Identificador da marmitaria em edição; vazio na criação.</summary>
+    [Parameter]
+    public Guid? Id { get; set; }
+
+    private bool EhEdicao => Id.HasValue;
+
+    private string Titulo => EhEdicao ? "Editar marmitaria" : "Nova marmitaria";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id is not { } id)
+        {
+            return;
+        }
+
+        _carregando = true;
+        RespostaDaApi<MarmitariaDetalhe> resposta = await Api.ObterAsync(id, CancellationToken.None);
+        _carregando = false;
+        if (resposta.Valor is { } detalhe)
+        {
+            _formulario = MarmitariaFormulario.DeDetalhe(detalhe);
+            return;
+        }
+
+        _naoEncontrada = true;
+        _mensagemDeErro = resposta.MensagemDeErro;
+    }
+
+    private void DefinirLocalizacao(PosicaoNoMapa posicao) => _formulario.DefinirLocalizacao(posicao);
+
+    private async Task SalvarAsync()
+    {
+        _salvando = true;
+        RespostaDaApi<IdResposta> resposta = Id is { } id
+            ? await Api.AtualizarAsync(id, _formulario.ParaDados(), CancellationToken.None)
+            : await Api.CriarAsync(_formulario.ParaCriacao(), CancellationToken.None);
+        _salvando = false;
+
+        if (resposta.EhSucesso)
+        {
+            Avisos.Add("Marmitaria salva.", Severity.Success);
+            Navegacao.NavigateTo("marmitarias");
+            return;
+        }
+
+        _mensagemDeErro = resposta.MensagemDeErro;
+        _erros = new ErrosDeCampoDaApi(resposta.ErrosPorCampo);
+    }
+}

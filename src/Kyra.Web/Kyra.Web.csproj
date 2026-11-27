@@ -1,3 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-  <!-- Interface web: consome a Kyra.Api via HTTP; não referencia Domain nem Infrastructure. -->
+  <!-- Interface web: consome a Kyra.Api via HTTP; não referencia Domain, Application nem Infrastructure. -->
+  <ItemGroup>
+    <PackageReference Include="MudBlazor" />
+  </ItemGroup>
 </Project>

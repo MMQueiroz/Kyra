@@ -54,12 +54,12 @@ public class RegrasDeDependenciaTests
     }
 
     [Fact]
-    public void Web_NaoReferenciaDomainNemInfrastructure()
+    public void Web_FalaComOBackendSoPorHttp()
     {
         AssemblyName[] referencias = Assembly.Load(Web).GetReferencedAssemblies();
 
         referencias.Select(referencia => referencia.Name)
-            .Should().NotContain(["Kyra.Domain", Infrastructure]);
+            .Should().NotContain(["Kyra.Domain", Application, Infrastructure, Api]);
     }
 
     [Fact]

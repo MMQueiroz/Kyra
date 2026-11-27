@@ -1,0 +1,70 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div @ref="_elemento" class="kyra-mapa" style="height: @Altura;"></div>
+
+@code {
+    // Centro inicial: Porto Alegre, onde está o piloto do serviço (especificação, seção 11).
+    private const double LatitudeInicial = -30.0346;
+    private const double LongitudeInicial = -51.2177;
+    private const int ZoomInicial = 12;
+
+    private ElementReference _elemento;
+    private IJSObjectReference? _modulo;
+    private DotNetObjectReference<MapaLeaflet>? _referencia;
+    private IReadOnlyList<MarcadorDoMapa>? _marcadoresDesenhados;
+
+    /// <summary>Pontos exibidos.</summary>
+    [Parameter]
+    public IReadOnlyList<MarcadorDoMapa> Marcadores { get; set; } = [];
+
+    /// <summary>Chamado com a posição quando o usuário clica no mapa.</summary>
+    [Parameter]
+    public EventCallback<PosicaoNoMapa> AoClicar { get; set; }
+
+    /// <summary>Ajusta o zoom para mostrar todos os marcadores.</summary>
+    [Parameter]
+    public bool Enquadrar { get; set; } = true;
+
+    /// <summary>Altura CSS do mapa.</summary>
+    [Parameter]
+    public string Altura { get; set; } = "400px";
+
+    [JSInvokable]
+    public Task AoClicarNoMapa(double latitude, double longitude) =>
+        AoClicar.InvokeAsync(new PosicaoNoMapa(latitude, longitude));
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_modulo is not null)
+            {
+                await _modulo.InvokeVoidAsync("destruir", _elemento);
+                await _modulo.DisposeAsync();
+            }
+        }
+        catch (JSDisconnectedException)
+        {
+            // O navegador já fechou a conexão; não há mapa a destruir.
+        }
+
+        _referencia?.Dispose();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _modulo = await JS.InvokeAsync<IJSObjectReference>("import", "./js/mapa.js");
+            _referencia = AoClicar.HasDelegate ? DotNetObjectReference.Create(this) : null;
+            await _modulo.InvokeVoidAsync("criar", _elemento, _referencia, LatitudeInicial, LongitudeInicial, ZoomInicial);
+        }
+
+        if (_modulo is not null && !ReferenceEquals(_marcadoresDesenhados, Marcadores))
+        {
+            _marcadoresDesenhados = Marcadores;
+            await _modulo.InvokeVoidAsync("definirMarcadores", _elemento, Marcadores, Enquadrar);
+        }
+    }
+}

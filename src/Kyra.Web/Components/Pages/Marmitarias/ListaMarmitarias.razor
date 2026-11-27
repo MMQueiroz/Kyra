@@ -1,0 +1,74 @@
+@page "/marmitarias"
+@inject MarmitariasApiClient Api
+
+<PageTitle>Marmitarias</PageTitle>
+
+<MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-4">
+    <MudText Typo="Typo.h4">Marmitarias</MudText>
+    <MudButton Href="marmitarias/nova" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add">
+        Nova marmitaria
+    </MudButton>
+</MudStack>
+
+@if (_mensagemDeErro is not null)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4">@_mensagemDeErro</MudAlert>
+}
+
+<MudTable Items="_marmitarias" Filter="Corresponde" Loading="_carregando" Hover="true" Dense="true" Elevation="1">
+    <ToolBarContent>
+        <MudTextField @bind-Value="_busca" Placeholder="Buscar por nome ou CNPJ" Adornment="Adornment.Start"
+                      AdornmentIcon="@Icons.Material.Filled.Search" Immediate="true" Clearable="true" />
+    </ToolBarContent>
+    <HeaderContent>
+        <MudTh>Nome fantasia</MudTh>
+        <MudTh>CNPJ</MudTh>
+        <MudTh>Endereço</MudTh>
+        <MudTh>Situação</MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="Nome fantasia">@context.NomeFantasia</MudTd>
+        <MudTd DataLabel="CNPJ">@context.Cnpj</MudTd>
+        <MudTd DataLabel="Endereço">@context.Endereco</MudTd>
+        <MudTd DataLabel="Situação">
+            <MudChip T="string" Size="Size.Small" Color="@(context.Ativa ? Color.Success : Color.Default)">
+                @(context.Ativa ? "Ativa" : "Inativa")
+            </MudChip>
+        </MudTd>
+        <MudTd>
+            <MudIconButton Href="@($"marmitarias/{context.Id}")" Icon="@Icons.Material.Filled.Edit" Size="Size.Small" aria-label="Editar" />
+        </MudTd>
+    </RowTemplate>
+    <NoRecordsContent>
+        <MudText>Nenhuma marmitaria encontrada.</MudText>
+    </NoRecordsContent>
+</MudTable>
+
+<MudPaper Class="mt-4 pa-2" Elevation="1">
+    <MapaLeaflet Marcadores="_marcadores" Altura="420px" />
+</MudPaper>
+
+@code {
+    private IReadOnlyList<MarmitariaResumo> _marmitarias = [];
+    private IReadOnlyList<MarcadorDoMapa> _marcadores = [];
+    private string? _busca;
+    private string? _mensagemDeErro;
+    private bool _carregando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        RespostaDaApi<IReadOnlyList<MarmitariaResumo>> resposta = await Api.ListarAsync(CancellationToken.None);
+        _carregando = false;
+        if (!resposta.EhSucesso || resposta.Valor is null)
+        {
+            _mensagemDeErro = resposta.MensagemDeErro;
+            return;
+        }
+
+        _marmitarias = resposta.Valor;
+        _marcadores = MarcadoresDeMarmitarias.De(_marmitarias);
+    }
+
+    private bool Corresponde(MarmitariaResumo marmitaria) => FiltroDeMarmitarias.Corresponde(marmitaria, _busca);
+}
