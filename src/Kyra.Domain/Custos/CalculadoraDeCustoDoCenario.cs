@@ -48,9 +48,9 @@ public static class CalculadoraDeCustoDoCenario
         Dinheiro custoPorMarmita = custoTotal / marmitasPorMes;
 
         Result<Dinheiro> preco = CalculadoraDePreco.CalcularPrecoMarmita(custoPorMarmita, entrada.Parametros);
-        if (!preco.IsSuccess)
+        if (preco.Error is { } erro)
         {
-            return Result.Failure<ResultadoCalculoCenario>(preco.Error!);
+            return Result.Failure<ResultadoCalculoCenario>(erro);
         }
 
         Dinheiro lucroMensal = preco.Value * marmitasPorMes * entrada.Parametros.MargemLucro.Fracao;

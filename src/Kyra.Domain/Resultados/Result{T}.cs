@@ -35,7 +35,7 @@ public sealed class Result<T>
     /// Obtém o valor da operação.
     /// </summary>
     /// <exception cref="InvalidOperationException">Quando o resultado é uma falha.</exception>
-    public T Value => IsSuccess
-        ? _value!
-        : throw new InvalidOperationException($"Resultado com falha não possui valor: {Error!.Codigo}.");
+    public T Value => Error is { } erro
+        ? throw new InvalidOperationException($"Resultado com falha não possui valor: {erro.Codigo}.")
+        : _value!; // seguro: em sucesso o valor sempre vem de Result.Success; T? existe só para a falha.
 }
