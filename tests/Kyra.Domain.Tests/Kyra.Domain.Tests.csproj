@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kyra.Domain\Kyra.Domain.csproj" />
+  </ItemGroup>
+</Project>

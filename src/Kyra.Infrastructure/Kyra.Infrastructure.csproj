@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- EF Core + PostgreSQL entram na etapa 2, junto com o primeiro cadastro. -->
+  <ItemGroup>
+    <ProjectReference Include="..\Kyra.Application\Kyra.Application.csproj" />
+  </ItemGroup>
+</Project>

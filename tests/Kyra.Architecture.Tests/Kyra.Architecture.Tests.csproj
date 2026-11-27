@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kyra.Domain\Kyra.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Kyra.Application\Kyra.Application.csproj" />
+    <ProjectReference Include="..\..\src\Kyra.Infrastructure\Kyra.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Kyra.Api\Kyra.Api.csproj" />
+    <ProjectReference Include="..\..\src\Kyra.Web\Kyra.Web.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+</Project>

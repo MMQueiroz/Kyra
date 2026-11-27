@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\Kyra.Application\Kyra.Application.csproj" />
+    <ProjectReference Include="..\Kyra.Infrastructure\Kyra.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
