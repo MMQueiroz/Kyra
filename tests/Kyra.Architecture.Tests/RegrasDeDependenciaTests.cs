@@ -1,0 +1,62 @@
+using System.Reflection;
+using Kyra.Application;
+using Kyra.Domain.Resultados;
+using NetArchTest.Rules;
+
+namespace Kyra.Architecture.Tests;
+
+/// <summary>
+/// Regras de dependência entre camadas (CLAUDE.md, seção 4).
+/// </summary>
+public class RegrasDeDependenciaTests
+{
+    private const string Application = "Kyra.Application";
+    private const string Infrastructure = "Kyra.Infrastructure";
+    private const string Api = "Kyra.Api";
+    private const string Web = "Kyra.Web";
+
+    private static readonly Assembly _domainAssembly = typeof(Error).Assembly;
+    private static readonly Assembly _applicationAssembly = typeof(DependencyInjection).Assembly;
+
+    [Fact]
+    public void Domain_NaoDependeDeOutrasCamadas()
+    {
+        TestResult resultado = Types.InAssembly(_domainAssembly)
+            .ShouldNot()
+            .HaveDependencyOnAny(Application, Infrastructure, Api, Web)
+            .GetResult();
+
+        resultado.FailingTypeNames.Should().BeNullOrEmpty();
+    }
+
+    [Fact]
+    public void Domain_NaoDependeDeFrameworks()
+    {
+        TestResult resultado = Types.InAssembly(_domainAssembly)
+            .ShouldNot()
+            .HaveDependencyOnAny("Microsoft.EntityFrameworkCore", "MediatR", "FluentValidation", "Npgsql", "Microsoft.AspNetCore")
+            .GetResult();
+
+        resultado.FailingTypeNames.Should().BeNullOrEmpty();
+    }
+
+    [Fact]
+    public void Application_NaoDependeDeInfraestruturaNemApresentacao()
+    {
+        TestResult resultado = Types.InAssembly(_applicationAssembly)
+            .ShouldNot()
+            .HaveDependencyOnAny(Infrastructure, Api, Web)
+            .GetResult();
+
+        resultado.FailingTypeNames.Should().BeNullOrEmpty();
+    }
+
+    [Fact]
+    public void Web_NaoReferenciaDomainNemInfrastructure()
+    {
+        AssemblyName[] referencias = Assembly.Load(Web).GetReferencedAssemblies();
+
+        referencias.Select(referencia => referencia.Name)
+            .Should().NotContain(["Kyra.Domain", Infrastructure]);
+    }
+}
