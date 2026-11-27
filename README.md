@@ -38,6 +38,17 @@ dotnet run --project src/Kyra.Api
 curl http://localhost:5080/api/marmitarias
 ```
 
+## Rodar a interface
+
+Com a API rodando (seção anterior), abra outro terminal:
+
+```bash
+dotnet run --project src/Kyra.Web
+```
+
+O navegador abre em `http://localhost:5090`. Menu **Marmitarias**: lista com busca e mapa, cadastro e
+edição. No formulário, clique no mapa para marcar a localização.
+
 ## Testes
 
 ```bash
@@ -59,7 +70,7 @@ sem o nome do banco:
 | `src/Kyra.Application` | casos de uso (CQRS com MediatR), validações, interfaces de repositório |
 | `src/Kyra.Infrastructure` | EF Core + PostgreSQL/PostGIS, migrações, repositórios |
 | `src/Kyra.Api` | Web API (controllers finos, `ProblemDetails`) |
-| `src/Kyra.Web` | interface Blazor (telas a partir da etapa 3) |
+| `src/Kyra.Web` | interface Blazor com MudBlazor e Leaflet; fala com a API só por HTTP |
 
 A feature de referência para novos cadastros é `src/Kyra.Application/Features/Marmitarias/`.
 
