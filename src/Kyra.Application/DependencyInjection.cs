@@ -1,4 +1,6 @@
+using System.Globalization;
 using FluentValidation;
+using Kyra.Application.Comportamentos;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Kyra.Application;
@@ -9,7 +11,7 @@ namespace Kyra.Application;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Registra os handlers (MediatR) e os validadores (FluentValidation) desta camada.
+    /// Registra os handlers (MediatR), a validação no pipeline e os validadores (FluentValidation) desta camada.
     /// </summary>
     /// <param name="services">Coleção de serviços.</param>
     /// <returns>A mesma coleção, para encadeamento.</returns>
@@ -17,7 +19,14 @@ public static class DependencyInjection
     {
         ArgumentNullException.ThrowIfNull(services);
 
-        services.AddMediatR(configuracao => configuracao.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly));
+        // Configuração única do FluentValidation na inicialização: mensagens padrão em português.
+        ValidatorOptions.Global.LanguageManager.Culture = CultureInfo.GetCultureInfo("pt-BR");
+
+        services.AddMediatR(configuracao =>
+        {
+            configuracao.RegisterServicesFromAssembly(typeof(DependencyInjection).Assembly);
+            configuracao.AddOpenBehavior(typeof(ValidationBehavior<,>));
+        });
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
         return services;
