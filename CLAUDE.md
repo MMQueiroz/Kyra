@@ -30,7 +30,7 @@
    - responsabilidade de cada classe em uma linha;
    - dúvidas ou decisões de arquitetura em aberto.
    Só implemente após aprovação.
-2. **Siga o código existente.** Antes de criar algo novo, procure uma feature semelhante no projeto e replique sua estrutura. A feature de referência é `src/**/Features/_Exemplo/`.
+2. **Siga o código existente.** Antes de criar algo novo, procure uma feature semelhante no projeto e replique sua estrutura. A feature de referência é `src/Kyra.Application/Features/Marmitarias/` (com o controller `src/Kyra.Api/Controllers/MarmitariasController.cs`, a persistência em `src/Kyra.Infrastructure/Persistencia/` e os testes correspondentes).
 3. **Mudanças pequenas e focadas.** Não refatore código fora do escopo da tarefa. Se encontrar um problema, aponte-o ao final em vez de corrigi-lo silenciosamente.
 4. **Valide antes de entregar.** Rode `dotnet build` e `dotnet test`. Zero warnings, zero erros. Não entregue código que não compila.
 5. **Ao final**, liste: arquivos alterados, decisões tomadas e qualquer ponto que mereça revisão humana.
