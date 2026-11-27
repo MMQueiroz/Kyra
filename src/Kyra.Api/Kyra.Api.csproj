@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Connection string local fica em user-secrets, fora do repositório. -->
+    <UserSecretsId>kyra-api-dev</UserSecretsId>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Kyra.Application\Kyra.Application.csproj" />
     <ProjectReference Include="..\Kyra.Infrastructure\Kyra.Infrastructure.csproj" />

@@ -1,0 +1,58 @@
+# Requisições de exemplo da API do Kyra.
+# Abra no Visual Studio, Rider ou VS Code (extensão REST Client) e clique em "Send Request".
+# Antes, suba a API: dotnet run --project src/Kyra.Api
+
+@api = http://localhost:5080
+
+### Saúde
+GET {{api}}/health
+
+### Cadastrar marmitaria
+# @name criar
+POST {{api}}/api/marmitarias
+Content-Type: application/json
+
+{
+  "cnpj": "11.222.333/0001-81",
+  "dados": {
+    "nomeFantasia": "Marmitas da Ana",
+    "razaoSocial": "Ana Alimentos LTDA",
+    "contatoNome": "Ana",
+    "contatoTelefone": "51 99999-0000",
+    "contatoEmail": "ana@exemplo.com",
+    "endereco": "Rua X, 100 - Porto Alegre - RS",
+    "latitude": -30.03,
+    "longitude": -51.23,
+    "tipoVenda": "Assinatura",
+    "precoMedioMarmitaReais": 25.90,
+    "custoEmbalagemAtualReais": 0.85,
+    "diasEntregaPotes": ["Monday", "Thursday"],
+    "janelaRecebimentoInicio": "08:00:00",
+    "janelaRecebimentoFim": "11:00:00"
+  }
+}
+
+### Listar marmitarias
+GET {{api}}/api/marmitarias
+
+### Obter a marmitaria cadastrada acima
+GET {{api}}/api/marmitarias/{{criar.response.body.id}}
+
+### Atualizar (o CNPJ não muda)
+PUT {{api}}/api/marmitarias/{{criar.response.body.id}}
+Content-Type: application/json
+
+{
+  "nomeFantasia": "Ana Marmitas",
+  "endereco": "Rua X, 100 - Porto Alegre - RS",
+  "tipoVenda": "Misto",
+  "precoMedioMarmitaReais": 27.50,
+  "custoEmbalagemAtualReais": 0.85,
+  "diasEntregaPotes": ["Tuesday"]
+}
+
+### Erro de validação (400)
+POST {{api}}/api/marmitarias
+Content-Type: application/json
+
+{ "cnpj": "123", "dados": { "nomeFantasia": "", "endereco": "x", "diasEntregaPotes": [] } }

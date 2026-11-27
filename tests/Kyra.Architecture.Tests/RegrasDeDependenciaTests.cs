@@ -1,4 +1,5 @@
 using System.Reflection;
+using Kyra.Api.Controllers;
 using Kyra.Application;
 using Kyra.Domain.Resultados;
 using NetArchTest.Rules;
@@ -17,6 +18,7 @@ public class RegrasDeDependenciaTests
 
     private static readonly Assembly _domainAssembly = typeof(Error).Assembly;
     private static readonly Assembly _applicationAssembly = typeof(DependencyInjection).Assembly;
+    private static readonly Assembly _apiAssembly = typeof(MarmitariasController).Assembly;
 
     [Fact]
     public void Domain_NaoDependeDeOutrasCamadas()
@@ -58,5 +60,17 @@ public class RegrasDeDependenciaTests
 
         referencias.Select(referencia => referencia.Name)
             .Should().NotContain(["Kyra.Domain", Infrastructure]);
+    }
+
+    [Fact]
+    public void ControllersDaApi_NaoAcessamBancoNemInfraestrutura()
+    {
+        TestResult resultado = Types.InAssembly(_apiAssembly)
+            .That().ResideInNamespace("Kyra.Api.Controllers")
+            .ShouldNot()
+            .HaveDependencyOnAny(Infrastructure, "Microsoft.EntityFrameworkCore", "Npgsql")
+            .GetResult();
+
+        resultado.FailingTypeNames.Should().BeNullOrEmpty();
     }
 }

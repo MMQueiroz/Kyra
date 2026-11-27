@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Requer PostgreSQL com PostGIS: variável KYRA_TESTES_POSTGRES (ver README). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Kyra.Api\Kyra.Api.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+</Project>
